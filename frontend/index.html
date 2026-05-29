@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Processor | CV Transformations Suite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 32px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .upload-area {
+            border: 2px dashed #e0e0e0;
+            border-radius: 16px;
+            padding: 48px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            margin-bottom: 24px;
+        }
+
+        .upload-area:hover {
+            border-color: #667eea;
+            background: #f5f5ff;
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .upload-area h3 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .btn-upload {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+
+        .btn-upload:hover {
+            background: #5a67d8;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .preview-section {
+            margin: 24px 0;
+            text-align: center;
+            display: none;
+        }
+
+        .preview-image {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-process {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .btn-process:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .btn-process:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 12px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+            display: block;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+            display: block;
+        }
+
+        .status.loading {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+            display: block;
+        }
+
+        .info-panel {
+            margin-top: 32px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .transformation-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .transformation-item {
+            text-align: center;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .transformation-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .footer {
+            padding: 20px 40px;
+            background: #f8f9fa;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 Logo Processor Suite</h1>
+            <p>Computer Vision Transformations & Automated Delivery</p>
+        </div>
+
+        <div class="content">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📸</div>
+                <h3>Upload Your Logo or Image</h3>
+                <p>PNG, JPG, JPEG • Max 5MB</p>
+                <button class="btn-upload" onclick="document.getElementById('fileInput').click()">
+                    Browse Files
+                </button>
+                <input type="file" id="fileInput" accept="image/png, image/jpeg, image/jpg">
+                <div id="fileInfo" class="file-info" style="display: none; margin-top: 16px; font-size: 14px; color: #666;"></div>
+            </div>
+
+            <div class="preview-section" id="previewSection">
+                <h4>Original Image</h4>
+                <img id="previewImage" class="preview-image" alt="Preview">
+            </div>
+
+            <button class="btn-process" id="processBtn" disabled onclick="processImage()">
+                🚀 Process & Deliver Results
+            </button>
+
+            <div class="status" id="status"></div>
+
+            <div class="info-panel">
+                <h4>📋 Transformations Applied</h4>
+                <div class="transformation-list">
+                    <div class="transformation-item">
+                        <div>⬛</div>
+                        <div class="transformation-name">Silhouette</div>
+                    </div>
+                    <div class="transformation-item">
+                        <div>📐</div>
+                        <div class="transformation-name">Edge Detection</div>
+                    </div>
+                    <div class="transformation-item">
+                        <div>🌓</div>
+                        <div class="transformation-name">Grayscale</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>⚡ Fully automated — Results delivered via email | Powered by OpenCV & FastAPI</p>
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const processBtn = document.getElementById('processBtn');
+        const previewSection = document.getElementById('previewSection');
+        const previewImage = document.getElementById('previewImage');
+        const fileInfo = document.getElementById('fileInfo');
+        const statusDiv = document.getElementById('status');
+
+        let selectedFile = null;
+
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                if (file.size > 5242880) {
+                    showStatus('File size exceeds 5MB limit', 'error');
+                    return;
+                }
+                
+                const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg'];
+                if (!allowedTypes.includes(file.type)) {
+                    showStatus('Invalid file type. Please upload PNG, JPG, or JPEG.', 'error');
+                    return;
+                }
+                
+                selectedFile = file;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    previewSection.style.display = 'block';
+                    fileInfo.innerHTML = `📄 ${file.name} (${(file.size / 1024).toFixed(2)} KB)`;
+                    fileInfo.style.display = 'block';
+                    processBtn.disabled = false;
+                    showStatus('', '');
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        async function processImage() {
+            if (!selectedFile) {
+                showStatus('Please select a file first', 'error');
+                return;
+            }
+            
+            processBtn.disabled = true;
+            processBtn.textContent = '⏳ Processing...';
+            showStatus('Processing image and sending results...', 'loading');
+            
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+            
+            try {
+                const response = await fetch('http://localhost:8000/process', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showStatus(
+                        `✅ ${data.email_message}\n\n` +
+                        `Transformations applied successfully:\n` +
+                        `• Silhouette ✓\n` +
+                        `• Border/Edge ✓\n` +
+                        `• Grayscale ✓\n\n` +
+                        `📧 Check your inbox for the results.`,
+                        'success'
+                    );
+                } else {
+                    throw new Error(data.detail || 'Processing failed');
+                }
+            } catch (error) {
+                let errorMsg = error.message;
+                if (errorMsg.includes('Failed to fetch')) {
+                    errorMsg = 'Cannot connect to backend server. Make sure the server is running on http://localhost:8000';
+                }
+                showStatus(`❌ Error: ${errorMsg}`, 'error');
+            } finally {
+                processBtn.disabled = false;
+                processBtn.textContent = '🚀 Process & Deliver Results';
+            }
+        }
+        
+        function showStatus(message, type) {
+            statusDiv.textContent = message;
+            statusDiv.className = 'status';
+            if (type) {
+                statusDiv.classList.add(type);
+            }
+        }
+    </script>
+</body>
+</html>
